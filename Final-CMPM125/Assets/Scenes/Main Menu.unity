@@ -1478,7 +1478,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 332107df03c3e784f867110d5245a481, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  gameScene: Prototype
+  gameScene: LevelSelect
   mainMenuPanel: {fileID: 1807023306}
   optionsPanel: {fileID: 1133440045}
 --- !u!4 &1094799406

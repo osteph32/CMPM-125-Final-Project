@@ -11,6 +11,7 @@ namespace ScrapEscape.RiverBlockout
 
         private void LateUpdate()
         {
+            if (PauseMenu.IsPaused) return;
             Vector3 target = follow.player.position + Vector3.up * follow.height;
             Vector3 offset = transform.position - target;
             float distance = offset.magnitude;

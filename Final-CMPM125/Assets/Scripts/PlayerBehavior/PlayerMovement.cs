@@ -18,6 +18,14 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // Ignore held keys and buffered jumps while paused.
+        if (PauseMenu.IsPaused)
+        {
+            movement = Vector2.zero;
+            jumpPressed = false;
+            return;
+        }
+
         // Get WASD input
         movement = Vector2.zero;
 

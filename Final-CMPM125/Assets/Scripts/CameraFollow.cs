@@ -32,6 +32,10 @@ public class CameraFollow : MonoBehaviour
 
     void LateUpdate() // We want the camera to update after the player has moved, so we use LateUpdate
     {
+        // timeScale does not stop LateUpdate, so pause the look explicitly.
+        if (PauseMenu.IsPaused)
+            return;
+
         if (player == null || Mouse.current == null)
             return;
 

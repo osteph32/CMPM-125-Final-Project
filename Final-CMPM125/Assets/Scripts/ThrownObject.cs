@@ -17,7 +17,7 @@ public class ThrownObject : MonoBehaviour
         Breakable breakable =
             collision.collider.GetComponentInParent<Breakable>();
 
-        if (breakable != null)
+        if (breakable != null) // If breakable, destroy
             Destroy(breakable.gameObject);
 
         // Reduce the object's velocity after collision

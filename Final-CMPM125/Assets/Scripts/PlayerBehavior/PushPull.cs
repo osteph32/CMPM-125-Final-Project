@@ -23,6 +23,10 @@ public class SimplePushPull : MonoBehaviour
 
     private void Update()
     {
+        // Clicks belong to the pause menu while the game is paused.
+        if (PauseMenu.IsPaused)
+            return;
+
         if (playerCamera == null || holdPoint == null)
             return;
 

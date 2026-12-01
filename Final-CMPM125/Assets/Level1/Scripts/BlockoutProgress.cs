@@ -16,6 +16,7 @@ namespace ScrapEscape.RiverBlockout
         
         private void Update()
         {
+            if (PauseMenu.IsPaused) return;
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) RecoverCube();
             if (player.position.y < -8f) RecoverPlayer();
             else if (scrap.position.y < -8f) RecoverCube();
