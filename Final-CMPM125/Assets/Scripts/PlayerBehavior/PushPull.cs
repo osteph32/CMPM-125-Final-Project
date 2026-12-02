@@ -1,10 +1,10 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 // References:
 // https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/Mouse.html
 // https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rigidbody.AddForce.html
+// https://docs.unity3d.com/6000.0/Documentation/ScriptReference/TrailRenderer.html
 
 public class SimplePushPull : MonoBehaviour
 {
@@ -17,6 +17,14 @@ public class SimplePushPull : MonoBehaviour
     public float pushStrength = 20f;
     public float extraDistance = 1f; // Distance to hold the object away from the Player
 
+    [Header("Throw Juice")]
+    public AudioClip throwSound;
+    [Range(0f, 1f)] public float throwVolume = 0.5f;
+    public AudioSource pullHum;
+    public Material trailMaterial;     
+    public float trailTime = 0.25f;    
+    public float trailWidth = 0.3f;
+
     private Rigidbody pulledObject;
     private bool pulling;
     private bool keyboardHolding;
@@ -25,7 +33,12 @@ public class SimplePushPull : MonoBehaviour
     {
         // Clicks belong to the pause menu while the game is paused.
         if (PauseMenu.IsPaused)
+        {
+            if(pullHum != null && pullHum.isPlaying)
+                pullHum.Stop();
             return;
+        }
+
 
         if (playerCamera == null || holdPoint == null)
             return;
@@ -68,6 +81,16 @@ public class SimplePushPull : MonoBehaviour
             (mouse == null || !mouse.leftButton.isPressed))
         {
             ReleaseObject();
+        }
+
+        // Play hum only when pulling an object
+        bool isPulling = pulledObject != null && pulling;
+        if (pullHum != null)
+        {
+            if (isPulling && !pullHum.isPlaying)
+                pullHum.Play();
+            else if (!isPulling && pullHum.isPlaying)
+                pullHum.Stop();
         }
     }
 
@@ -185,7 +208,6 @@ public class SimplePushPull : MonoBehaviour
 
     private void ThrowObject()
     {
-
         Vector3 throwDirection = playerCamera.transform.forward;
 
         // Add the ThrownObject component if it doesn't already exist
@@ -197,6 +219,29 @@ public class SimplePushPull : MonoBehaviour
             throwDirection * pushStrength,
             ForceMode.Impulse
         );
+
+        // Throw Juice!!!
+
+        // Sound
+        if (throwSound != null)
+            AudioSource.PlayClipAtPoint(throwSound, transform.position, throwVolume);
+
+        // Small camera kick
+        if (CameraFollow.Instance != null)
+            CameraFollow.Instance.Shake(0.12f, 0.15f);
+
+        // Trail behind the flying object (added once, reused on later throws)
+        TrailRenderer trail = pulledObject.GetComponent<TrailRenderer>();
+        if (trail == null)
+        {
+            trail = pulledObject.gameObject.AddComponent<TrailRenderer>();
+            trail.time = trailTime;
+            trail.startWidth = trailWidth;
+            trail.endWidth = 0f;
+            trail.material = trailMaterial;
+        }
+        trail.Clear();           // remove old trail points so it doesn't streak from the last spot
+        trail.emitting = true;
 
         // Stop pulling the object
         ReleaseObject();
