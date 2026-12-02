@@ -1,19 +1,15 @@
 using UnityEngine;
 
 // Patrolling enemy. Attach to an enemy prefab.
-//
-//   Patrol: walks between patrol points, or stands still and sweeps 180 degrees.
-//   Chase:  walks at the player while the vision cone sees them, then gives up.
-//
 // The 3D cone child is the detection volume: its length is the range and its width is the
-// angle. It is hidden while playing. The flat cone child is what the player sees on the floor.
+// angle. It is hidden while playing.
 public class PatrolEnemy : MonoBehaviour
 {
     [Header("Cones")]
     [Tooltip("3D cone child. Its size defines the vision range and angle, and it is hidden in play.")]
     public Renderer visionCone;
     [Tooltip("Flat cone child lying on the ground. Turns red while chasing.")]
-    public Renderer groundCone;
+    public Renderer groundCone; // flat cone is used for indicator. will lay flat on the ground.
 
     [Header("Sight")]
     [Tooltip("Only used when visionCone is empty.")]
@@ -171,7 +167,7 @@ public class PatrolEnemy : MonoBehaviour
 
     void Update()
     {
-        if (PauseMenu.IsPaused)
+        if (PauseMenu.IsPaused) // dont move while paused
             return;
 
         bool seen = CanSeePlayer();

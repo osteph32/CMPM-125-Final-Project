@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Backs the level select scene. Buttons are found by name so the scene needs no
@@ -16,17 +15,23 @@ public class LevelSelectController : MonoBehaviour
         Cursor.visible = true;
 
         WireButton("Level1Button", LoadLevel01);
+        WireButton("Level2Button", LoadLevel02);
         WireButton("BackButton", BackToMenu);
     }
 
     public void LoadLevel01()
     {
-        SceneManager.LoadScene("Level01");
+        LevelTransition.LoadScene("Level01");
+    }
+
+    public void LoadLevel02()
+    {
+        LevelTransition.LoadScene("Level02");
     }
 
     public void BackToMenu()
     {
-        SceneManager.LoadScene(mainMenuScene);
+        LevelTransition.LoadScene(mainMenuScene);
     }
 
     private static void WireButton(string objectName, UnityEngine.Events.UnityAction action)

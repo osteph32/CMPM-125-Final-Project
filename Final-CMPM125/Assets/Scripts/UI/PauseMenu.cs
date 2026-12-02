@@ -128,12 +128,7 @@ public class PauseMenu : MonoBehaviour
     private void LoadScene(string sceneName)
     {
         IsPaused = false;
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        SceneManager.LoadScene(sceneName);
+        LevelTransition.LoadScene(sceneName);
     }
 
     private Button FindButton(string objectName)
