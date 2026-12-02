@@ -2682,6 +2682,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ba84d901c4bb6b489e49f954de9677e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Breakable
+  breakEffect: {fileID: 8661429016807939532, guid: f88b9fe33e8e15147a7e66e9e72a9eb0, type: 3}
+  breakSound: {fileID: 8300000, guid: 691c8773a854b814db469e9d93937a15, type: 3}
+  shakeDuration: 0.2
+  shakeStrength: 0.3
 --- !u!54 &1889754334
 Rigidbody:
   m_ObjectHideFlags: 0

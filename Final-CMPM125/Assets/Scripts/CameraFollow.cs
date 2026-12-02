@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,9 +11,27 @@ public class CameraFollow : MonoBehaviour
 
     public float sensitivity = DefaultSensitivity; // Set sens to the default value
 
+    // Camera shake (juice)
+    public static CameraFollow Instance;   // lets other scripts call CameraFollow.Instance.Shake()
+    private float shakeTimeLeft;
+    private float shakeDuration;
+    private float shakeStrength;
 
     private float vertRotation;
     private float horRotation = 15f;
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
+    // Call this from other scripts to shake the camera
+    public void Shake(float duration = 0.15f, float strength = 0.2f)
+    {
+        shakeDuration = duration;
+        shakeTimeLeft = duration;
+        shakeStrength = strength;
+    }
 
     void Start()
     {
@@ -60,5 +77,13 @@ public class CameraFollow : MonoBehaviour
 
         // Make camera look at the player
         transform.LookAt(targetPosition);
+
+        // Shake AFTER positioning, so nothing overwrites it this frame
+        if (shakeTimeLeft > 0f)
+        {
+            float fade = shakeTimeLeft / shakeDuration;   // goes from 1 to 0 as the shake ends
+            transform.position += Random.insideUnitSphere * shakeStrength * fade;
+            shakeTimeLeft -= Time.deltaTime;
+        }
     }
 }

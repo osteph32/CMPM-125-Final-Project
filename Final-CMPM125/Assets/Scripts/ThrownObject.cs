@@ -18,7 +18,7 @@ public class ThrownObject : MonoBehaviour
             collision.collider.GetComponentInParent<Breakable>();
 
         if (breakable != null) // If breakable, destroy
-            Destroy(breakable.gameObject);
+            breakable.Break();
 
         // Reduce the object's velocity after collision
         rb.linearVelocity *= 0.3f;
