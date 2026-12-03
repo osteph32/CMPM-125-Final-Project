@@ -4,6 +4,7 @@ public class ThrownObject : MonoBehaviour
 {
     private Rigidbody rb;
     private bool hasStartedMoving = false;
+    private bool hitBreakable = false;   // so TooLight only plays once per throw
 
     void Start()
     {
@@ -12,25 +13,29 @@ public class ThrownObject : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        // Check if the object hit something breakable
-        Breakable breakable =
-            collision.collider.GetComponentInParent<Breakable>();
+        Breakable breakable = collision.collider.GetComponentInParent<Breakable>();
 
-        if (breakable != null) // If breakable, break with effects
-            breakable.Break();
+        if (breakable != null && !hitBreakable)
+        {
+            hitBreakable = true;
+            TrashBin bin = GetComponent<TrashBin>();
 
-        // Reduce the object's velocity after collision
+            if (!breakable.needsFullBin || (bin != null && bin.IsFull))
+                breakable.Break();
+            else
+                breakable.TooLight();
+        }
+
         rb.linearVelocity *= 0.3f;
         rb.angularVelocity *= 0.3f;
     }
 
     void FixedUpdate()
     {
-        // Check if the object has started moving
         if (rb.linearVelocity.magnitude > 0.1f)
             hasStartedMoving = true;
 
-        // Once the object stops moving, turn off the trail and remove this component
+        // Stopped moving: turn off the trail and remove this component
         if (hasStartedMoving && rb.linearVelocity.magnitude < 0.1f)
         {
             TrailRenderer trail = GetComponent<TrailRenderer>();

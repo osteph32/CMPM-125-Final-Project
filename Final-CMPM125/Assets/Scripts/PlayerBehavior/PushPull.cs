@@ -28,6 +28,7 @@ public class SimplePushPull : MonoBehaviour
     private Rigidbody pulledObject;
     private bool pulling;
     private bool keyboardHolding;
+    public Rigidbody heldObject => pulledObject;
 
     private void Update()
     {
