@@ -9169,7 +9169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c1e8f7a2d9b4e63a0f84c7d15b2e9a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndingZone
-  nextScene: LevelSelect
+  nextScene: Victory
 --- !u!1 &2050000001
 GameObject:
   m_ObjectHideFlags: 0

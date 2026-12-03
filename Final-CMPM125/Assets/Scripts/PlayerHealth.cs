@@ -62,7 +62,7 @@ public class PlayerHealth : MonoBehaviour
     private void die()
     {
         Debug.Log("Player has died");
-        LevelTransition.LoadScene("Main Menu");
+        LevelTransition.GameOver();
     }
     private void updateHealthBar()
     {
