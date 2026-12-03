@@ -1,7 +1,8 @@
-# CMPM-125-Final-Project
+# Scrape Escape
+## CMPM 125
 
 ## Unity version 6000.3.14f1. 
-Currently expanding the level design and improving the robot's abilities.
+Collect trash in order to complete levels
 
 **Controls**
   - WASD: Move
