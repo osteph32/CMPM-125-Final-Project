@@ -343,6 +343,7 @@ GameObject:
   - component: {fileID: 180021281}
   - component: {fileID: 180021280}
   - component: {fileID: 180021279}
+  - component: {fileID: 180021282}
   m_Layer: 5
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -392,12 +393,12 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_PressedColor: {r: 0.76, g: 0.73, b: 0.68, a: 1}
+    m_SelectedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_DisabledColor: {r: 0.78, g: 0.78, b: 0.78, a: 0.5}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0.08
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -464,6 +465,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180021277}
   m_CullTransparentMesh: 1
+--- !u!114 &180021282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180021277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6f708192a3b4c5d6e7f80123456789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonJuice
+  hoverScale: 1.055
+  hoverShift: 12
+  pressScale: 0.96
+  pressStretch: 1.04
+  pressSquash: 0.9
+  pressDrop: 3
+  followSpeed: 18
 --- !u!1 &271208763
 GameObject:
   m_ObjectHideFlags: 0
@@ -688,6 +708,7 @@ GameObject:
   - component: {fileID: 307745481}
   - component: {fileID: 307745480}
   - component: {fileID: 307745479}
+  - component: {fileID: 307745482}
   m_Layer: 5
   m_Name: Play
   m_TagString: Untagged
@@ -737,12 +758,12 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_PressedColor: {r: 0.76, g: 0.73, b: 0.68, a: 1}
+    m_SelectedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_DisabledColor: {r: 0.78, g: 0.78, b: 0.78, a: 0.5}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0.08
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -809,6 +830,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 307745477}
   m_CullTransparentMesh: 1
+--- !u!114 &307745482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307745477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6f708192a3b4c5d6e7f80123456789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonJuice
+  hoverScale: 1.055
+  hoverShift: 12
+  pressScale: 0.96
+  pressStretch: 1.04
+  pressSquash: 0.9
+  pressDrop: 3
+  followSpeed: 18
 --- !u!1 &366756169
 GameObject:
   m_ObjectHideFlags: 0
@@ -1862,6 +1902,7 @@ GameObject:
   - component: {fileID: 1418085746}
   - component: {fileID: 1418085745}
   - component: {fileID: 1418085744}
+  - component: {fileID: 1418085747}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -1911,12 +1952,12 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_PressedColor: {r: 0.76, g: 0.73, b: 0.68, a: 1}
+    m_SelectedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_DisabledColor: {r: 0.78, g: 0.78, b: 0.78, a: 0.5}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0.08
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -1983,6 +2024,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1418085742}
   m_CullTransparentMesh: 1
+--- !u!114 &1418085747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418085742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6f708192a3b4c5d6e7f80123456789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonJuice
+  hoverScale: 1.055
+  hoverShift: 12
+  pressScale: 0.96
+  pressStretch: 1.04
+  pressSquash: 0.9
+  pressDrop: 3
+  followSpeed: 18
 --- !u!1 &1594712428
 GameObject:
   m_ObjectHideFlags: 0
@@ -2722,6 +2782,7 @@ GameObject:
   - component: {fileID: 2018461209}
   - component: {fileID: 2018461208}
   - component: {fileID: 2018461207}
+  - component: {fileID: 2018461210}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -2771,12 +2832,12 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_PressedColor: {r: 0.76, g: 0.73, b: 0.68, a: 1}
+    m_SelectedColor: {r: 1, g: 0.89, b: 0.62, a: 1}
+    m_DisabledColor: {r: 0.78, g: 0.78, b: 0.78, a: 0.5}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0.08
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -2843,6 +2904,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2018461205}
   m_CullTransparentMesh: 1
+--- !u!114 &2018461210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018461205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6f708192a3b4c5d6e7f80123456789, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonJuice
+  hoverScale: 1.055
+  hoverShift: 12
+  pressScale: 0.96
+  pressStretch: 1.04
+  pressSquash: 0.9
+  pressDrop: 3
+  followSpeed: 18
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

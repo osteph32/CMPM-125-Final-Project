@@ -7,7 +7,10 @@ using UnityEngine.SceneManagement;
 public static class LevelTransition
 {
     private const int NoHealth = -1;
+    private const string GameOverScene = "GameOver";
+
     private static int carriedHealth = NoHealth; // health to carry into the next level, or NoHealth if none
+    private static string levelToRestart = ""; // level the game over screen retries
 
     // ---- health carried into the next level ----
 
@@ -56,6 +59,33 @@ public static class LevelTransition
         Clear();
         ChangeScene(sceneName);
         return true;
+    }
+
+    // ---- game over ----
+
+    // Called when the player dies: remembers the level to retry, then shows the
+    // game over screen. Restarting from there starts the level at full health.
+    public static bool GameOver()
+    {
+        // Guard against a second death report while already on the game over screen.
+        string currentScene = SceneManager.GetActiveScene().name;
+        if (currentScene != GameOverScene)
+            levelToRestart = currentScene;
+
+        return LoadScene(GameOverScene);
+    }
+
+    // Retries the level that sent the player to the game over screen.
+    public static bool RestartLastLevel()
+    {
+        if (string.IsNullOrWhiteSpace(levelToRestart))
+        {
+            Debug.LogError("LevelTransition: no level to restart. " +
+                "The game over screen was opened without playing a level.");
+            return false;
+        }
+
+        return LoadScene(levelToRestart);
     }
 
     private static bool CanLoad(string sceneName)
