@@ -19,7 +19,7 @@ namespace ScrapEscape.RiverBlockout
             if (PauseMenu.IsPaused) return;
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) RecoverCube();
             if (player.position.y < -8f) RecoverPlayer();
-            else if (scrap.position.y < -8f) RecoverCube();
+            else if (scrap != null && scrap.position.y < -8f) RecoverCube();
         }
 
         public void ReachCheckpoint(int index)
@@ -39,6 +39,7 @@ namespace ScrapEscape.RiverBlockout
 
         public void RecoverCube()
         {
+            if (scrap == null || scrapSpawns.Length == 0) return;
             Vector3 position = scrapSpawns[CurrentCheckpoint].position;
             Bounds cubeBounds = new Bounds(position, Vector3.one);
             if (player.GetComponent<Collider>().bounds.Intersects(cubeBounds))
